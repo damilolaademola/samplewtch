@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WATCH BRAND — Luxury Timepieces</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a0a0a;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #222;position:sticky;top:0;background:#0a0a0a;z-index:10}
+.logo{font-size:22px;font-weight:800;letter-spacing:3px}.logo span{color:#C9A227}
+header button{background:#C9A227;color:#000;border:none;padding:9px 16px;border-radius:20px;font-weight:700;cursor:pointer}
+.hero{text-align:center;padding:50px 20px 30px}
+.hero h1{font-size:42px;line-height:1.1}.hero h1 span{color:#C9A227}
+.hero p{color:#aaa;margin:15px 0 22px}
+.hero a{background:#C9A227;color:#000;padding:13px 28px;border-radius:30px;font-weight:800;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;padding:15px;max-width:1000px;margin:0 auto}
+.card{background:#141414;border:1px solid #222;border-radius:16px;overflow:hidden;padding-bottom:14px;text-align:center;position:relative}
+.card img{width:100%;height:200px;object-fit:cover}
+.badge{position:absolute;top:10px;left:10px;background:#C9A227;color:#000;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px}
+.card h3{font-size:17px;margin:10px 5px 4px}
+.card .variant{font-size:12px;color:#aaa;padding:0 10px;line-height:1.4;min-height:32px}
+.card .price{font-size:20px;font-weight:800;margin:8px 0 2px}
+.card .bulk{font-size:12px;color:#C9A227;font-weight:700;margin-bottom:10px}
+.card button{background:#fff;color:#000;border:none;padding:10px 18px;border-radius:20px;font-weight:700;cursor:pointer;width:85%}
+.card button:hover{background:#C9A227}
+.info{max-width:1000px;margin:0 auto;padding:10px 16px 30px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center}
+.info div{background:#141414;padding:16px;border-radius:12px;border:1px solid #222}
+.info b{color:#C9A227}
+footer{text-align:center;padding:25px;color:#888;font-size:13px;line-height:1.7;border-top:1px solid #222}
+#adminPanel{display:none;max-width:600px;margin:20px auto;background:#fff;color:#000;padding:20px;border-radius:16px}
+#adminPanel input,#adminPanel select{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:10px}
+#adminPanel button{background:#111;color:#fff;padding:12px;width:100%;border:none;border-radius:10px;font-weight:800;cursor:pointer}
+@media(max-width:600px){.hero h1{font-size:32px}.info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">WATCH <span>BRAND</span></div>
+  <div><button onclick="showSection('shop')">Shop</button> <button onclick="showSection('admin')" style="background:#fff">Admin Demo</button></div>
+</header>
+
+<div id="shopView">
+  <div class="hero">
+    <p style="letter-spacing:3px;color:#C9A227;font-size:12px">LUXURY • LAGOS • NIGERIA</p>
+    <h1>Time Is<br><span>Luxury.</span></h1>
+    <p>Premium watches. Original. Bold. Timeless.<br>Buy 1 or buy in bulk — you save more.</p>
+    <a href="#products">Shop The Collection ↓</a>
+  </div>
+  <div class="grid" id="products"></div>
+  <div class="info">
+    <div><b>✓ 100% Original</b><br><span style="font-size:13px;color:#aaa">Verified watches, no fake</span></div>
+    <div><b>🚚 Fast Delivery</b><br><span style="font-size:13px;color:#aaa">Lagos same-day, nationwide 2-3 days</span></div>
+    <div><b>💳 Pay With Bumpa</b><br><span style="font-size:13px;color:#aaa">Card • Transfer • USSD</span></div>
+  </div>
+</div>
+
+<div id="adminPanel">
+  <h2>🔐 Admin — Add New Watch</h2>
+  <p style="font-size:13px;color:#666;margin-bottom:12px">Owner go fill this form, click Save, e go show for website. No code.</p>
+  <input id="aName" placeholder="Watch Name">
+  <input id="aPrice" type="number" placeholder="Price for 1 piece ₦">
+  <input id="aBulk" type="number" placeholder="Bulk Price from 3 pieces ₦ (optional)">
+  <input id="aVariant" placeholder="Colours / Straps e.g. Black + Brown">
+  <input id="aImage" placeholder="Image file name e.g. new-watch.jpg">
+  <input id="aBumpa" placeholder="Bumpa Product Link">
+  <button onclick="addWatch()">Save Watch → Show For Website</button>
+  <p style="margin-top:12px;font-size:13px"><a href="#" onclick="showSection('shop')">← Back to Shop</a></p>
+</div>
+
+<footer><b style="color:#fff;letter-spacing:2px">WATCH BRAND</b><br>Lagos, Nigeria • Pay Securely With Bumpa<br>© 2026 Watch Brand. All Rights Reserved.</footer>
+
+<script>
+let watches = [
+  {name:"Hublot", price:18000, bulk:16000, variant:"Available in 3 different colours", img:"hublot.jpg", bumpa:"https://yourbrand.bumpa.shop"},
+  {name:"Poedager", price:25000, bulk:23000, variant:"Silver with a touch of gold", img:"poedager.jpg", bumpa:"https://yourbrand.bumpa.shop"},
+  {name:"Patek Philippe Geneve", price:18000, bulk:16000, variant:"Black strap • Coffee brown straps", img:"patek.jpg", bumpa:"https://yourbrand.bumpa.shop"},
+  {name:"Citizen Watch", price:18000, bulk:16000, variant:"Silver & Gold strap • Plain Gold • Plain Silver", img:"citizen.jpg", bumpa:"https://yourbrand.bumpa.shop"},
+];
+function render(){
+  document.getElementById("products").innerHTML = watches.map(w => `
+    <div class="card">
+      <span class="badge">BULK SAVE ₦${(w.price-w.bulk).toLocaleString()}</span>
+      <img src="${w.img}" onerror="this.src='https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600'">
+      <h3>${w.name}</h3>
+      <div class="variant">${w.variant}</div>
+      <div class="price">₦${w.price.toLocaleString()}</div>
+      <div class="bulk">From 3 pieces: ₦${w.bulk.toLocaleString()} each</div>
+      <a href="${w.bumpa}" target="_blank"><button>Buy Now → Bumpa</button></a>
+    </div>
+  `).join("");
+}
+function showSection(sec){
+  document.getElementById("shopView").style.display = sec==="admin" ? "none" : "block";
+  document.getElementById("adminPanel").style.display = sec==="admin" ? "block" : "none";
+  window.scrollTo(0,0);
+}
+function addWatch(){
+  let name=document.getElementById("aName").value, price=document.getElementById("aPrice").value, bulk=document.getElementById("aBulk").value||price, variant=document.getElementById("aVariant").value, img=document.getElementById("aImage").value||"https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600", bumpa=document.getElementById("aBumpa").value||"https://yourbrand.bumpa.shop";
+  if(!name||!price){alert("Put Name and Price first!");return;}
+  watches.unshift({name,price:Number(price),bulk:Number(bulk),variant,img,bumpa});
+  render(); alert(name+" don add!"); showSection('shop');
+}
+render();
+</script>
+</body>
+</html>
